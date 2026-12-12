@@ -1,0 +1,90 @@
+<!-- © 2026 PLANERY (planeryapp.com) — Proprietary software & data. All rights reserved. -->
+<!-- PLANERY TEMPLATE: index.html (Del 1 av 2) -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Name — PLANERY</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("planery_theme") || new URLSearchParams(location.search).get("theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://planeryapp.com" />
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script async src="https://googlesyndication.com"
+       crossorigin="anonymous"></script>
+</head>
+
+
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a href="https://planeryapp.com" class="back-link">← PLANERY</a>
+      <div class="controls">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">☀️</button>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="sv">SV</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="tool-hero">
+<div class="byline">A tool by <a href="https://planeryapp.com">PLANERY</a></div>
+      <div class="tool-title-row">
+
+        <svg class="tool-logo" width="44" height="44" viewBox="0 0 38 38" fill="none" xmlns="http://w3.org">
+          <rect width="38" height="38" rx="9" fill="#0f172a"/>
+          <path d="M12 19H26M19 12V26" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 data-i18n="title">App Title</h1>
+          <p data-i18n="desc">Short, clear description of what this tool does.</p>
+          <div id="dev-badge" class="dev-badge" hidden><span>🚧 Under construction</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="dev-lock" class="dev-lock" hidden>
+      <div class="card lock-box">
+        <p class="byline">PLANERY PREVIEW</p>
+        <h2 data-i18n="lockTitle">Under construction</h2>
+        <p class="app-desc" style="margin-top: 6px;" data-i18n="lockDesc">Enter 4-digit code to preview this tool.</p>
+        <div class="form-group" style="margin-top: 16px;">
+          <input type="password" id="pin-input" class="input pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
+        </div>
+        <button id="pin-btn" class="btn-primary" data-i18n="unlockBtn">Unlock</button>
+        <p id="pin-error" class="pin-error" hidden data-i18n="wrongPin">Wrong code</p>
+      </div>
+    </div>
+
+
+<!-- PLANERY TEMPLATE: index.html (Del 2 av 2) -->
+    <main class="card">
+      <p data-i18n="placeholder">Tool interface goes here.</p>
+    </main>
+
+    <div id="partner-slot"></div>
+
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+
+    <footer class="footer">
+      <span>© 2026 PLANERY • Sweden • All rights reserved</span>
+      <a href="https://planeryapp.com" class="footer-link" data-i18n="backTools">← Back to tools</a>
+    </footer>
+  </div>
+
+  <script src="app.js?v=1"></script>
+  <script>
+    const s = document.createElement('script');
+    s.src = 'https://planeryapp.' + 'com/cookies.js';
+    document.body.appendChild(s);
+  </script>
+  <script src="https://planeryapp.com"></script>
+</body>
+</html>
