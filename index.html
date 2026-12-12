@@ -1,23 +1,61 @@
 <!-- © 2026 PLANERY (planeryapp.com) — Proprietary software & data. All rights reserved. -->
-<!-- PLANERY TEMPLATE: index.html (Del 1 av 2) -->
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="sv" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>App Name — PLANERY</title>
+  <title>SpanCheck — Balkberäkning & Nedböjning | PLANERY</title>
+  <meta name="description" content="Kalkylator för balkberäkning och nedböjning. Räkna ut dimension på limträbalk (GL30c), stålbalk (HEA/IPE) eller C24 samt upplagsreglar enligt Eurokod och Boverket EKS 12." />
+  <meta property="og:title" content="SpanCheck — Balkberäkning & Nedböjning | PLANERY" />
+  <meta property="og:description" content="Räkna ut balkdimension, nedböjning och upplagsreglar vid håltagning i bärande vägg enligt Eurokod." />
+  <meta property="og:type" content="website" />
   <script>
     (function () {
       const savedTheme = localStorage.getItem("planery_theme") || new URLSearchParams(location.search).get("theme") || "light";
       document.documentElement.setAttribute("data-theme", savedTheme);
     })();
   </script>
-  <link rel="stylesheet" href="https://planeryapp.com" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SpanCheck — Balkberäkning & Nedböjning",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "inLanguage": ["sv", "en"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SEK" },
+        "description": "Webbläsarbaserad kalkylator för dimensionering av balk och upplagsreglar vid öppning i bärande vägg enligt Eurokod."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Vilken balk ska jag välja när jag river en bärande vägg – limträ eller stålbalk (HEA/IPE)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Limträ (GL30c) är prisvärt och enkelt att hantera men bygger mer på höjden. En stålbalk (HEA eller IPE) bygger betydligt mindre på höjden och passar bäst vid bredare öppningar eller lågt i tak."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hur många upplagsreglar behövs under balken?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Normalt krävs minst 2 sammanspikade 45×95 mm eller 45×120 mm C24-reglar på vardera sidan av öppningen."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="style.css?v=1" />
-  <script async src="https://googlesyndication.com"
+ <script async src="https://googlesyndication.com"
        crossorigin="anonymous"></script>
 </head>
-
 
 <body>
   <div class="container">
@@ -26,65 +64,167 @@
       <div class="controls">
         <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">☀️</button>
         <div class="lang-switch">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="sv">SV</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn active" data-lang="sv">SV</button>
         </div>
       </div>
     </header>
-
     <section class="tool-hero">
-<div class="byline">A tool by <a href="https://planeryapp.com">PLANERY</a></div>
+      <div class="byline" data-i18n="eyebrow">A TOOL BY PLANERY</div>
       <div class="tool-title-row">
-
         <svg class="tool-logo" width="44" height="44" viewBox="0 0 38 38" fill="none" xmlns="http://w3.org">
           <rect width="38" height="38" rx="9" fill="#0f172a"/>
-          <path d="M12 19H26M19 12V26" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M11 10H27M11 28H27M19 10V28" stroke="#10b981" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
         <div>
-          <h1 data-i18n="title">App Title</h1>
-          <p data-i18n="desc">Short, clear description of what this tool does.</p>
-          <div id="dev-badge" class="dev-badge" hidden><span>🚧 Under construction</span></div>
+          <h1 data-i18n="title">SpanCheck</h1>
+          <p data-i18n="desc">Balkberäkning & nedböjning vid öppning i bärande vägg</p>
         </div>
       </div>
     </section>
-
-    <div id="dev-lock" class="dev-lock" hidden>
-      <div class="card lock-box">
-        <p class="byline">PLANERY PREVIEW</p>
-        <h2 data-i18n="lockTitle">Under construction</h2>
-        <p class="app-desc" style="margin-top: 6px;" data-i18n="lockDesc">Enter 4-digit code to preview this tool.</p>
-        <div class="form-group" style="margin-top: 16px;">
-          <input type="password" id="pin-input" class="input pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
-        </div>
-        <button id="pin-btn" class="btn-primary" data-i18n="unlockBtn">Unlock</button>
-        <p id="pin-error" class="pin-error" hidden data-i18n="wrongPin">Wrong code</p>
-      </div>
-    </div>
-
-
-<!-- PLANERY TEMPLATE: index.html (Del 2 av 2) -->
     <main class="card">
-      <p data-i18n="placeholder">Tool interface goes here.</p>
+      <div class="toolbar-row">
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" id="btn-view-3d">3D</button>
+          <button type="button" class="pill-btn" id="btn-view-2d">2D</button>
+        </div>
+        <button type="button" class="pill-btn" id="btn-adv" data-i18n="btnAdv">Avancerat</button>
+      </div>
+      <div class="iso-stage">
+        <svg id="diagSvg" viewBox="0 0 440 280" xmlns="http://w3.org" role="img" aria-label="Illustration av bärande konstruktion, laster och spännvidd"></svg>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="span">
+          <span data-i18n="lblSpan">Öppningens bredd / Spännvidd L</span>: <span id="span-val" style="color: var(--primary);">1,0 m</span>
+        </label>
+        <input type="range" id="span" class="range-input" min="0.8" max="6.0" step="0.1" value="1.0" />
+        <div class="field-hint" data-i18n="hintSpan">Spännvidd (L) är det fria avståndet mellan upplagsreglarna på vardera sidan av öppningen (se grön måttlinje i bilden).</div>
+      </div>
+      <div id="guide-fields">
+        <div class="form-group">
+          <label class="form-label" for="wallType" data-i18n="lblWall">Välj vägg som ska öppnas</label>
+          <select id="wallType" class="select">
+            <option value="heart_with_roof" data-i18n="optHeartRoof">Hjärtvägg (Bärande) – bär mellanbjälklag + taklast / stödben</option>
+            <option value="heart_no_roof" data-i18n="optHeartNoRoof">Hjärtvägg (Bärande) – fri kallvind / självbärande takstol (endast bjälklag)</option>
+            <option value="outer_eaves" data-i18n="optOuterEaves">Yttervägg: Långsida / Takfot (Bärande) – bär takstolar + bjälklag</option>
+            <option value="point_post" data-i18n="optPointPost">Hjärtvägg med punktlast (Bärande) – pelare från nockbalk i mitten</option>
+            <option value="outer_gable" data-i18n="optOuterGable">Yttervägg: Gavelvägg (Normalt ej bärande – taklast går till långsidor)</option>
+          </select>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label" for="roofType" data-i18n="lblRoof">Takform</label>
+            <select id="roofType" class="select">
+              <option value="mansard" data-i18n="optMansard">Brutet tak (Mansardtak)</option>
+              <option value="gable" data-i18n="optGable">Sadeltak</option>
+              <option value="shed" data-i18n="optShed">Pulpettak</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="upperFloor" data-i18n="lblFloor">Ovanför väggen</label>
+            <select id="upperFloor" class="select">
+              <option value="attic_only" data-i18n="optAttic">Oinredd vind / vindsbjälklag</option>
+              <option value="inhabited" selected data-i18n="optInhabited">Inredd övervåning (bostadslast 2,0 kN/m²)</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label" for="houseWidth">
+              <span data-i18n="lblWidth">Husets bredd</span>: <span id="width-val" style="color: var(--primary);">8,0 m</span>
+            </label>
+            <input type="range" id="houseWidth" class="range-input" min="5.0" max="12.0" step="0.5" value="8.0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="snowZone" data-i18n="lblSnow">Snözon (Boverket / EKS 12)</label>
+            <select id="snowZone" class="select">
+              <option value="1.5">Zon 1,5 (Skåne / Västkusten)</option>
+              <option value="2.0" selected>Zon 2,0 (Småland / Östergötland / Mälardalen)</option>
+              <option value="2.5">Zon 2,5 (Dalarna / Gävleborg)</option>
+              <option value="3.5">Zon 3,5+ (Norrland)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="eng-fields" hidden>
+        <div class="form-group">
+          <label class="form-label" for="supportCase" data-i18n="lblCase">Statiskt system / Lastfall</label>
+          <select id="supportCase" class="select">
+            <option value="simple_udl" data-i18n="optSimpleUdl">Fritt upplagd balk – Jämnt utbredd last (q)</option>
+            <option value="simple_point" data-i18n="optSimplePoint">Fritt upplagd balk – Utbredd last + Punktlast i mitt (q + P)</option>
+            <option value="cantilever" data-i18n="optCantilever">Konsolbalk (fast inspänd i ena änden)</option>
+          </select>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label" for="gk" data-i18n="lblGk">Permanent linjelast g_k (kN/m)</label>
+            <input type="number" id="gk" class="input" value="3.5" step="0.5" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qk" data-i18n="lblQk">Variabel linjelast q_k (kN/m)</label>
+            <input type="number" id="qk" class="input" value="4.0" step="0.5" min="0" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label" for="pk" data-i18n="lblPk">Punktlast i mitt/spets P_k (kN)</label>
+            <input type="number" id="pk" class="input" value="0" step="1.0" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="deflLimit" data-i18n="lblDefl">Nedböjningskrav (Bruksgräns, SLS)</label>
+            <select id="deflLimit" class="select">
+              <option value="300" selected>L / 300 (Standard bjälklag / vägg)</option>
+              <option value="400">L / 400 (Känsliga ytskikt / skjutpartier)</option>
+              <option value="200">L / 200 (Enklare takkonstruktion)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="loadSummary" class="result-box" style="margin-top: 12px;"></div>
+      <div class="beam-cards" id="resultsContainer"></div>
+      <details class="foldout" id="calcFoldout">
+        <summary data-i18n="foldCalc">Visa fullständig konstruktionsberäkning & källor</summary>
+        <div class="foldout-body" id="fullCalcBody"></div>
+      </details>
+      <details class="foldout" id="glossaryFoldout">
+        <summary data-i18n="foldGlossary">Ordlista, förkortningar & samverkan (kN, C24, GL30c, HEA, L/300)</summary>
+        <div class="foldout-body" id="glossaryBody"></div>
+      </details>
+      <p class="disclaimer-note" data-i18n="disclaimer">
+        Förutsättningar: Sidostagad tryckt fläns. Beräknat enligt Eurokod 0, 1, 3 och 5 samt Boverkets EKS 12 (SK2, KK1). Avsett för tidiga skeden och förstudie — slutlig dimensionering och grundläggning ska alltid verifieras av ansvarig konstruktör.
+      </p>
     </main>
-
     <div id="partner-slot"></div>
-
-    <aside class="ad-slot" aria-label="Advertisement">
-      <span class="ad-label">Advertisement</span>
-    </aside>
+ 
+    <section class="card" id="sc-guide-sv" style="margin-top: 1.25rem;">
+      <p class="byline">Guide &amp; Praktiska Råd (Boverket &amp; Eurokod)</p>
+      <h2 style="font-size: 1.15rem; margin-bottom: 0.6rem;">Att tänka på vid avväxling i bärande vägg</h2>
+      <p class="app-desc" style="margin-bottom: 0.9rem;">
+        När du tar upp en öppning i en bärande hjärtvägg eller yttervägg måste lasterna från bjälklag och tak föras vidare ner till grunden via en avväxlingsbalk och upplagsreglar. Med <strong>SpanCheck</strong> kan du i ett tidigt skede jämföra hur mycket olika balktyper bygger på höjden och hur stor nedböjningen blir enligt <strong>Eurokod</strong> och <strong>Boverkets konstruktionsregler (EKS 12)</strong>.
+      </p>
+      <p class="app-desc" style="margin-bottom: 0.9rem;">
+        <strong>Limträ (GL30c) eller stålbalk (HEA/IPE)?</strong> Limträ är ofta det mest kostnadseffektiva valet vid normala spännvidder (upp till ca 3–4 meter) och är enkelt att bearbeta på plats, men kräver större bygghöjd. Vid bredare öppningar eller lågt i tak ger en stålbalk (HEA eller IPE) betydligt lägre bygghöjd vid samma styvhet, men kräver brandskyddsmålning eller inklädnad med brandgips.
+      </p>
+      <p class="app-desc" style="margin-bottom: 0;">
+        <strong>Anmälan till kommunen &amp; konstruktör:</strong> Ingrepp i en bärande konstruktion är alltid anmälningspliktigt hos kommunens byggnadsnämnd (<em>bygganmälan</em>) och kräver startbesked innan arbetet påbörjas. Ta alltid fram en formell konstruktionsritning med upplagsdetaljer, infästningar och grundförstärkning via en behörig byggnadskonstruktör.
+      </p>
+    </section>
 
     <footer class="footer">
       <span>© 2026 PLANERY • Sweden • All rights reserved</span>
-      <a href="https://planeryapp.com" class="footer-link" data-i18n="backTools">← Back to tools</a>
+      <a href="https://planeryapp.com" class="footer-link" data-i18n="backTools">← Tillbaka till verktyg</a>
     </footer>
   </div>
-
   <script src="app.js?v=1"></script>
   <script>
     const s = document.createElement('script');
     s.src = 'https://planeryapp.' + 'com/cookies.js';
     document.body.appendChild(s);
   </script>
-  <script src="https://planeryapp.com"></script>
 </body>
 </html>
+
+
